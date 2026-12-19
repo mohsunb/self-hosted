@@ -8,6 +8,7 @@ spec:
   source:
     chart: vector
     repoURL: https://helm.vector.dev
+    targetRevision: 0.64.0
     helm:
       valuesObject:
         role: Agent
