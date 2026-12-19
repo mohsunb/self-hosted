@@ -12,6 +12,9 @@ spec:
     helm:
       valuesObject:
         deploymentMode: Monolithic
+        loki:
+          storage:
+            type: filesystem
   destination:
     server: "https://kubernetes.default.svc"
     namespace: loki
