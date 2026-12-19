@@ -66,6 +66,11 @@ spec:
           replicas: 0
         bloomGateway:
           replicas: 0
+
+        chunksCache:
+          resources:
+            requests:
+              memory: 1Gi
   destination:
     server: "https://kubernetes.default.svc"
     namespace: loki
