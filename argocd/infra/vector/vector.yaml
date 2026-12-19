@@ -32,10 +32,10 @@ spec:
               encoding:
                 codec: json
               labels:
-                namespace: "{{ kubernetes.pod_namespace }}"
-                container: "{{ kubernetes.container_name }}"
-                app: '{{ kubernetes.pod_labels."app.kubernetes.io/name" }}'
-                node: "{{ kubernetes.pod_node_name }}"
+                namespace: '{{ `{{ kubernetes.pod_namespace }}` }}'
+                container: '{{ `{{ kubernetes.container_name }}` }}'
+                app: '{{ `{{ kubernetes.pod_labels."app.kubernetes.io/name" }}` }}'
+                node: '{{ `{{ kubernetes.pod_node_name }}` }}'
   destination:
     server: "https://kubernetes.default.svc"
     namespace: vector
