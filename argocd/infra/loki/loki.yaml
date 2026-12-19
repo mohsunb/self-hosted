@@ -67,10 +67,14 @@ spec:
         bloomGateway:
           replicas: 0
 
+        gateway:
+          enabled: false
         chunksCache:
-          resources:
-            requests:
-              memory: 1Gi
+          enabled: false
+        resultsCache:
+          enabled: false
+        lokiCanary:
+          enabled: false
   destination:
     server: "https://kubernetes.default.svc"
     namespace: loki
