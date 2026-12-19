@@ -15,28 +15,8 @@ spec:
         loki:
           storage:
             type: filesystem
-        backend:
-          enabled: false
-        read:
-          enabled: false
-        write:
-          enabled: false
-        ingester:
-          enabled: false
-        distributor:
-          enabled: false
-        querier:
-          enabled: false
-        queryFrontend:
-          enabled: false
-        queryScheduler:
-          enabled: false
-        indexGateway:
-          enabled: false
-        indexGateway:
-          enabled: false
-        compactor:
-          enabled: false
+        singleBinary:
+          replicas: 1
   destination:
     server: "https://kubernetes.default.svc"
     namespace: loki
