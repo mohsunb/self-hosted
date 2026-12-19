@@ -24,6 +24,8 @@ spec:
                 index:
                   prefix: loki_index_
                   period: 24h
+          commonConfig:
+            replication_factor: 1
         singleBinary:
           replicas: 1
         backend:
