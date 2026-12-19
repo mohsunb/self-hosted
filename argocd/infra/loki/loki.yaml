@@ -36,6 +36,8 @@ spec:
           enabled: false
         test:
           enabled: false
+        gateway:
+          enabled: false
   destination:
     server: "https://kubernetes.default.svc"
     namespace: loki
