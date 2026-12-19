@@ -30,12 +30,17 @@ spec:
               endpoint: http://loki-app-gateway.loki.svc.cluster.local
               tenant_id: homelab
               encoding:
-                codec: json
+                codec: text
               labels:
                 namespace: '{{ `{{ kubernetes.pod_namespace }}` }}'
                 container: '{{ `{{ kubernetes.container_name }}` }}'
                 app: '{{ `{{ kubernetes.pod_labels."app.kubernetes.io/name" }}` }}'
                 node: '{{ `{{ kubernetes.pod_node_name }}` }}'
+              structured_metadata:
+                pod: '{{ `{{ kubernetes.pod_name }}` }}'
+                pod_owner: '{{ `{{ kubernetes.pod_owner }}` }}'
+                container_image: '{{ `{{ kubernetes.container_image }}` }}'
+                stream: '{{ `{{ stream }}` }}'
   destination:
     server: "https://kubernetes.default.svc"
     namespace: vector
