@@ -27,7 +27,7 @@ spec:
             loki:
               type: loki
               inputs: [k8s_logs]
-              endpoint: http://loki-app-gateway.loki.svc.cluster.local
+              endpoint: http://loki.loki.svc.cluster.local:3100
               tenant_id: homelab
               encoding:
                 codec: text
