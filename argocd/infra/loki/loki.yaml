@@ -17,6 +17,12 @@ spec:
             type: filesystem
         singleBinary:
           replicas: 1
+        backend:
+          replicas: 0
+        read:
+          replicas: 0
+        write:
+          replicas: 0
   destination:
     server: "https://kubernetes.default.svc"
     namespace: loki
