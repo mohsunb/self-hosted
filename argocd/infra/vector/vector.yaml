@@ -12,6 +12,30 @@ spec:
     helm:
       valuesObject:
         role: Agent
+
+        customConfig:
+          data_dir: /vector-data-dir
+          api:
+            enabled: true
+            address: 127.0.0.1:8686
+
+          sources:
+            k8s_logs:
+              type: kubernetes_logs
+
+          sinks:
+            loki:
+              type: loki
+              inputs: [k8s_logs]
+              endpoint: http://loki-app-gateway.loki.svc.cluster.local
+              tenant_id: homelab
+              encoding:
+                codec: json
+              labels:
+                namespace: "{{ kubernetes.pod_namespace }}"
+                container: "{{ kubernetes.container_name }}"
+                app: '{{ kubernetes.pod_labels."app.kubernetes.io/name" }}'
+                node: "{{ kubernetes.pod_node_name }}"
   destination:
     server: "https://kubernetes.default.svc"
     namespace: vector
